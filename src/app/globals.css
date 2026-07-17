@@ -347,10 +347,6 @@ body {
    FEATURES BAR
    ========================================== */
 .features-bar {
-  background-image: url('/banner_fondo_beneficios.webp');
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
   background-color: transparent;
   padding: 3rem 0 4.5rem; /* extra bottom padding for the jagged edge */
   position: relative;
@@ -384,8 +380,6 @@ body {
    ========================================== */
 .site-footer {
   background-color: var(--peru-red);
-  background-image: url('/fondo.png');
-  background-blend-mode: multiply;
   padding: 4rem 0 1rem; /* top padding compensates for the negative margin of features-bar */
   position: relative;
   z-index: 1;

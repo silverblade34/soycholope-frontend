@@ -263,7 +263,7 @@ export default function Home() {
               fill
               priority
               style={{ objectFit: 'cover', objectPosition: 'center top' }}
-              sizes="100vw"
+              sizes="(max-width: 768px) 100vw, 100vw"
             />
           </div>
         </div>
@@ -275,59 +275,73 @@ export default function Home() {
           =================================================== */}
       <section
         style={{
-          backgroundImage: "url('/fondo-banner-rasgado.webp')",
-          backgroundSize: '100% 100%',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
+          position: 'relative',
           padding: '2.5rem 1.5rem 2rem',
           margin: '0 auto',
         }}
         aria-label="Countdown y quiz patrio"
       >
+        <Image
+          src="/fondo-banner-rasgado.webp"
+          alt="Fondo de papel rasgado"
+          fill
+          sizes="100vw"
+          style={{ objectFit: 'fill', zIndex: -1 }}
+        />
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
           <div className="event-cards-row">
+            {/* --- COUNTDOWN CARD --- */}
             {/* --- COUNTDOWN CARD --- */}
             <div
               id="countdown-section"
               className="event-img-card countdown-dark"
-              style={{ backgroundImage: "url('/card_temporizador.webp')" }}
+              style={{ position: 'relative', overflow: 'hidden' }}
             >
-              {/* Red banner — same visual style as btn-primary */}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '20%',
-                  left: '50%',
-                  transform: 'translateX(-50%) translateY(-50%)',
-                  width: 'fit-content',
-                  whiteSpace: 'nowrap',
-                  backgroundColor: 'var(--peru-red)',
-                  color: 'white',
-                  fontWeight: 800,
-                  fontSize: '0.82rem',
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  padding: '0.55rem 1.4rem',
-                  borderRadius: '8px',
-                  border: '2.5px solid var(--peru-dark)',
-                  boxShadow: '4px 4px 0px var(--peru-dark)',
-                  textAlign: 'center',
-                }}
-              >
-                FALTAN PARA FIESTAS PATRIAS
-              </div>
+              <Image
+                src="/card_temporizador.webp"
+                alt="Fondo temporizador"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                style={{ objectFit: 'fill', zIndex: 0 }}
+              />
+              <div style={{ position: 'relative', zIndex: 10, width: '100%', height: '100%' }}>
+                {/* Red banner — same visual style as btn-primary */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: '20%',
+                    left: '50%',
+                    transform: 'translateX(-50%) translateY(-50%)',
+                    width: 'fit-content',
+                    whiteSpace: 'nowrap',
+                    backgroundColor: 'var(--peru-red)',
+                    color: 'white',
+                    fontWeight: 800,
+                    fontSize: '0.82rem',
+                    letterSpacing: '0.06em',
+                    textTransform: 'uppercase',
+                    padding: '0.55rem 1.4rem',
+                    borderRadius: '8px',
+                    border: '2.5px solid var(--peru-dark)',
+                    boxShadow: '4px 4px 0px var(--peru-dark)',
+                    textAlign: 'center',
+                  }}
+                >
+                  FALTAN PARA FIESTAS PATRIAS
+                </div>
 
-              {/* Timer numbers */}
-              <div style={{ position: 'absolute', top: '50%', left: 0, width: '100%', display: 'flex', justifyContent: 'center', transform: 'translateY(-50%)' }}>
-                <CountdownTimer />
-              </div>
+                {/* Timer numbers */}
+                <div style={{ position: 'absolute', top: '50%', left: 0, width: '100%', display: 'flex', justifyContent: 'center', transform: 'translateY(-50%)' }}>
+                  <CountdownTimer />
+                </div>
 
-              {/* Bottom message */}
-              <div style={{ position: 'absolute', bottom: '14%', left: 0, width: '100%', textAlign: 'center', padding: '0 8%' }}>
-                <p style={{ color: 'var(--peru-dark)', fontSize: '0.75rem', fontWeight: 700, lineHeight: 1.4, margin: 0 }}>
-                  ¡La patria se siente, se vive y se celebra!<br />
-                  Prepárate que se viene lo bueno
-                </p>
+                {/* Bottom message */}
+                <div style={{ position: 'absolute', bottom: '14%', left: 0, width: '100%', textAlign: 'center', padding: '0 8%' }}>
+                  <p style={{ color: 'var(--peru-dark)', fontSize: '0.75rem', fontWeight: 700, lineHeight: 1.4, margin: 0 }}>
+                    ¡La patria se siente, se vive y se celebra!<br />
+                    Prepárate que se viene lo bueno
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -335,22 +349,31 @@ export default function Home() {
             <div
               id="quiz-section"
               className="event-img-card event-img-card--quiz"
-              style={{ backgroundImage: "url('/card_quiz_patrio.webp')" }}
+              style={{ position: 'relative', overflow: 'hidden' }}
             >
-              <div style={{ position: 'absolute', top: '10%', left: '5%', width: '56%', height: '85%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4%' }}>
-                <div style={{ color: 'var(--peru-dark)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                  QUIZ PATRIO
-                </div>
-                <h2 style={{ fontFamily: "'Bangers', cursive", fontSize: '2rem', lineHeight: 1.05, color: 'var(--peru-dark)', letterSpacing: '0.02em', margin: 0 }}>
-                  ¿QUÉ TAN<br />PERUANO ERES?
-                </h2>
-                <p style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--peru-dark)', lineHeight: 1.3, margin: 0 }}>
-                  Descúbrelo y presúmelo al toque 😎
-                </p>
-                <div>
-                  <Link href="#quiz" className="btn-dark" id="quiz-cta-btn" style={{ fontSize: '0.78rem', padding: '0.55rem 1.1rem', display: 'inline-block' }}>
-                    JUGAR AHORA →
-                  </Link>
+              <Image
+                src="/card_quiz_patrio.webp"
+                alt="Fondo quiz patrio"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                style={{ objectFit: 'fill', zIndex: 0 }}
+              />
+              <div style={{ position: 'relative', zIndex: 10, width: '100%', height: '100%' }}>
+                <div style={{ position: 'absolute', top: '10%', left: '5%', width: '56%', height: '85%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4%' }}>
+                  <div style={{ color: 'var(--peru-dark)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                    QUIZ PATRIO
+                  </div>
+                  <h2 style={{ fontFamily: "'Bangers', cursive", fontSize: '2rem', lineHeight: 1.05, color: 'var(--peru-dark)', letterSpacing: '0.02em', margin: 0 }}>
+                    ¿QUÉ TAN<br />PERUANO ERES?
+                  </h2>
+                  <p style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--peru-dark)', lineHeight: 1.3, margin: 0 }}>
+                    Descúbrelo y presúmelo al toque 😎
+                  </p>
+                  <div>
+                    <Link href="#quiz" className="btn-dark" id="quiz-cta-btn" style={{ fontSize: '0.78rem', padding: '0.55rem 1.1rem', display: 'inline-block' }}>
+                      JUGAR AHORA →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -401,24 +424,33 @@ export default function Home() {
             {/* Mitología */}
             <article
               className="event-img-card"
-              style={{ backgroundImage: "url('/card_mitologia.webp')", aspectRatio: '1431 / 916' }}
+              style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1431 / 916' }}
             >
-              <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
-                <h3 style={{ fontWeight: 900, color: 'white', fontSize: 'clamp(0.9rem, 2.5vw, 1.2rem)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
-                  MITOLOGÍA
-                </h3>
-                <p style={{ fontSize: 'clamp(0.65rem, 1.8vw, 0.8rem)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: 'clamp(0.5rem, 2vw, 1.2rem)', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
-                  Historias de nuestros apus, héroes y leyendas que nos hacen únicos.
-                </p>
-                <div>
-                  <Link
-                    href="#biblioteca"
-                    id="lib-mitologia-btn"
-                    className="btn-dark"
-                    style={{ fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', padding: '0.45rem 1rem', background: '#111' }}
-                  >
-                    EXPLORAR →
-                  </Link>
+              <Image
+                src="/card_mitologia.webp"
+                alt="Fondo mitología"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                style={{ objectFit: 'fill', zIndex: 0 }}
+              />
+              <div style={{ position: 'relative', zIndex: 10, width: '100%', height: '100%' }}>
+                <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
+                  <h3 style={{ fontWeight: 900, color: 'white', fontSize: 'clamp(0.9rem, 2.5vw, 1.2rem)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
+                    MITOLOGÍA
+                  </h3>
+                  <p style={{ fontSize: 'clamp(0.65rem, 1.8vw, 0.8rem)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: 'clamp(0.5rem, 2vw, 1.2rem)', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+                    Historias de nuestros apus, héroes y leyendas que nos hacen únicos.
+                  </p>
+                  <div>
+                    <Link
+                      href="#biblioteca"
+                      id="lib-mitologia-btn"
+                      className="btn-dark"
+                      style={{ fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', padding: '0.45rem 1rem', background: '#111' }}
+                    >
+                      EXPLORAR →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </article>
@@ -426,24 +458,33 @@ export default function Home() {
             {/* Festividades */}
             <article
               className="event-img-card"
-              style={{ backgroundImage: "url('/card_festividades.webp')", aspectRatio: '1431 / 916' }}
+              style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1431 / 916' }}
             >
-              <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
-                <h3 style={{ fontWeight: 900, color: 'white', fontSize: 'clamp(0.9rem, 2.5vw, 1.2rem)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
-                  FESTIVIDADES
-                </h3>
-                <p style={{ fontSize: 'clamp(0.65rem, 1.8vw, 0.8rem)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: 'clamp(0.5rem, 2vw, 1.2rem)', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
-                  Calendario de fiestas y tradiciones de todas nuestras regiones.
-                </p>
-                <div>
-                  <Link
-                    href="#biblioteca"
-                    id="lib-festividades-btn"
-                    className="btn-dark"
-                    style={{ fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', padding: '0.45rem 1rem', background: '#111' }}
-                  >
-                    EXPLORAR →
-                  </Link>
+              <Image
+                src="/card_festividades.webp"
+                alt="Fondo festividades"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                style={{ objectFit: 'fill', zIndex: 0 }}
+              />
+              <div style={{ position: 'relative', zIndex: 10, width: '100%', height: '100%' }}>
+                <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
+                  <h3 style={{ fontWeight: 900, color: 'white', fontSize: 'clamp(0.9rem, 2.5vw, 1.2rem)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
+                    FESTIVIDADES
+                  </h3>
+                  <p style={{ fontSize: 'clamp(0.65rem, 1.8vw, 0.8rem)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: 'clamp(0.5rem, 2vw, 1.2rem)', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+                    Calendario de fiestas y tradiciones de todas nuestras regiones.
+                  </p>
+                  <div>
+                    <Link
+                      href="#biblioteca"
+                      id="lib-festividades-btn"
+                      className="btn-dark"
+                      style={{ fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', padding: '0.45rem 1rem', background: '#111' }}
+                    >
+                      EXPLORAR →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </article>
@@ -451,24 +492,33 @@ export default function Home() {
             {/* Sabías que */}
             <article
               className="event-img-card"
-              style={{ backgroundImage: "url('/card_sabiasque.webp')", aspectRatio: '1431 / 916' }}
+              style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1431 / 916' }}
             >
-              <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
-                <h3 style={{ fontWeight: 900, color: 'white', fontSize: 'clamp(0.9rem, 2.5vw, 1.2rem)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
-                  ¿SABÍAS QUE?
-                </h3>
-                <p style={{ fontSize: 'clamp(0.65rem, 1.8vw, 0.8rem)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: 'clamp(0.5rem, 2vw, 1.2rem)', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
-                  Datos, curiosidades y supersticiones bien peruanas, pe.
-                </p>
-                <div>
-                  <Link
-                    href="#biblioteca"
-                    id="lib-sabiasque-btn"
-                    className="btn-dark"
-                    style={{ fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', padding: '0.45rem 1rem', background: '#111' }}
-                  >
-                    EXPLORAR →
-                  </Link>
+              <Image
+                src="/card_sabiasque.webp"
+                alt="Fondo sabías que"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                style={{ objectFit: 'fill', zIndex: 0 }}
+              />
+              <div style={{ position: 'relative', zIndex: 10, width: '100%', height: '100%' }}>
+                <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
+                  <h3 style={{ fontWeight: 900, color: 'white', fontSize: 'clamp(0.9rem, 2.5vw, 1.2rem)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
+                    ¿SABÍAS QUE?
+                  </h3>
+                  <p style={{ fontSize: 'clamp(0.65rem, 1.8vw, 0.8rem)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: 'clamp(0.5rem, 2vw, 1.2rem)', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+                    Datos, curiosidades y supersticiones bien peruanas, pe.
+                  </p>
+                  <div>
+                    <Link
+                      href="#biblioteca"
+                      id="lib-sabiasque-btn"
+                      className="btn-dark"
+                      style={{ fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', padding: '0.45rem 1rem', background: '#111' }}
+                    >
+                      EXPLORAR →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </article>
@@ -498,6 +548,13 @@ export default function Home() {
           FEATURES BAR
           =================================================== */}
       <section className="features-bar" aria-label="Características de Perucho">
+        <Image
+          src="/banner_fondo_beneficios.webp"
+          alt="Fondo banner beneficios"
+          fill
+          sizes="100vw"
+          style={{ objectFit: 'fill', zIndex: -1 }}
+        />
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem' }}>
           <div
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start"
@@ -553,6 +610,13 @@ export default function Home() {
           FOOTER
           =================================================== */}
       <footer className="site-footer" role="contentinfo">
+        <Image
+          src="/fondo.png"
+          alt="Fondo textura"
+          fill
+          sizes="100vw"
+          style={{ objectFit: 'cover', mixBlendMode: 'multiply', zIndex: -1, opacity: 1 }}
+        />
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem' }}>
           <div
             style={{
