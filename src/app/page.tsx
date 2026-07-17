@@ -275,7 +275,14 @@ export default function Home() {
           COUNTDOWN + QUIZ + EDICIÓN FIESTAS
           =================================================== */}
       <section
-        style={{ background: 'var(--peru-cream)', padding: '2.5rem 1.5rem 2rem' }}
+        style={{
+          backgroundImage: "url('/fondo-banner-rasgado.webp')",
+          backgroundSize: '100% 100%',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          padding: '2.5rem 1.5rem 2rem',
+          margin: '0 auto',
+        }}
         aria-label="Countdown y quiz patrio"
       >
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
@@ -425,7 +432,7 @@ export default function Home() {
           =================================================== */}
       <section
         id="biblioteca"
-        style={{ background: 'var(--peru-cream)', padding: '2rem 1.5rem 2.5rem' }}
+        style={{ background: 'transparent', padding: '2rem 1.5rem 2.5rem' }}
         aria-label="Biblioteca de contenido peruano"
       >
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>

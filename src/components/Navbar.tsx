@@ -69,7 +69,7 @@ export default function Navbar() {
           >
             <Link href="/" aria-label="Soy Cholo - Inicio" style={{ display: 'block', height: '100%' }}>
               <Image
-                src="/logo-soy-cholo.webp"
+                src="/logo-soy-cholope.webp"
                 alt="Soy Cholo - Tu historia, a tu manera"
                 width={LOGO_NORMAL}
                 height={Math.round(LOGO_NORMAL * 0.8)}
