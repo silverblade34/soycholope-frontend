@@ -19,9 +19,8 @@ export default function Home() {
         aria-label="Sección principal"
         style={{
           position: 'relative',
-          minHeight: '92vh',
-          display: 'flex',
-          alignItems: 'center',
+          /* Remove fixed 92vh and flex centering to prevent huge top gaps on tall tablets */
+          paddingTop: '3rem',
         }}
       >
 
@@ -388,123 +387,89 @@ export default function Home() {
             <h2
               style={{
                 fontFamily: "'Bangers', cursive",
-                fontSize: 'clamp(1.5rem, 3.5vw, 2.2rem)',
+                fontSize: 'clamp(1.5rem, 3.5vw, 2.5rem)',
                 color: 'var(--peru-dark)',
                 margin: 0,
-                letterSpacing: '0.03em',
               }}
             >
-              EXPLORA, APRENDE Y PRESUME{' '}
-              <span style={{ color: 'var(--peru-red)' }}>TU PERÚ</span>
+              CONOCE TU HISTORIA
             </h2>
           </div>
 
           {/* Library cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
             {/* Mitología */}
-            <article className="card-neo" style={{ background: '#1A1200' }}>
-              <div style={{ height: '160px', overflow: 'hidden', position: 'relative' }}>
-                <Image
-                  src="/mythology.png"
-                  alt="Guerrero inca con tocado de plumas y oro"
-                  fill
-                  style={{ objectFit: 'cover', transition: 'transform 0.4s ease' }}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="group-hover:scale-105"
-                />
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(26,18,0,0.75) 0%, transparent 55%)' }} />
-              </div>
-              <div style={{ padding: '1rem 1.1rem 1.2rem' }}>
-                <h3 style={{ fontWeight: 900, color: 'white', fontSize: '1rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
+            <article
+              className="event-img-card"
+              style={{ backgroundImage: "url('/card_mitologia.webp')", aspectRatio: '1431 / 916' }}
+            >
+              <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
+                <h3 style={{ fontWeight: 900, color: 'white', fontSize: '1.2rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
                   MITOLOGÍA
                 </h3>
-                <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.45, marginBottom: '1rem' }}>
+                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: '1.2rem', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
                   Historias de nuestros apus, héroes y leyendas que nos hacen únicos.
                 </p>
-                <Link
-                  href="#biblioteca"
-                  id="lib-mitologia-btn"
-                  style={{
-                    display: 'inline-flex', alignItems: 'center', gap: '0.3rem',
-                    background: 'var(--peru-gold)', color: 'var(--peru-dark)',
-                    fontWeight: 800, fontSize: '0.72rem', padding: '0.45rem 1rem',
-                    borderRadius: '50px', border: '2px solid var(--peru-dark)',
-                    boxShadow: '2px 2px 0 var(--peru-dark)', textDecoration: 'none',
-                    transition: 'transform 0.12s, box-shadow 0.12s',
-                  }}
-                >
-                  EXPLORAR →
-                </Link>
+                <div>
+                  <Link
+                    href="#biblioteca"
+                    id="lib-mitologia-btn"
+                    className="btn-dark"
+                    style={{ fontSize: '0.72rem', padding: '0.45rem 1rem', background: '#111' }}
+                  >
+                    EXPLORAR →
+                  </Link>
+                </div>
               </div>
             </article>
 
             {/* Festividades */}
-            <article className="card-neo" style={{ background: '#0D1547' }}>
-              <div style={{ height: '160px', overflow: 'hidden', position: 'relative' }}>
-                <Image
-                  src="/festividades.png"
-                  alt="Bailarina de festival peruano con traje colorido y fuegos artificiales"
-                  fill
-                  style={{ objectFit: 'cover' }}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(13,21,71,0.75) 0%, transparent 55%)' }} />
-              </div>
-              <div style={{ padding: '1rem 1.1rem 1.2rem' }}>
-                <h3 style={{ fontWeight: 900, color: 'white', fontSize: '1rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
+            <article
+              className="event-img-card"
+              style={{ backgroundImage: "url('/card_festividades.webp')", aspectRatio: '1431 / 916' }}
+            >
+              <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
+                <h3 style={{ fontWeight: 900, color: 'white', fontSize: '1.2rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
                   FESTIVIDADES
                 </h3>
-                <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.45, marginBottom: '1rem' }}>
+                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: '1.2rem', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
                   Calendario de fiestas y tradiciones de todas nuestras regiones.
                 </p>
-                <Link
-                  href="#biblioteca"
-                  id="lib-festividades-btn"
-                  style={{
-                    display: 'inline-flex', alignItems: 'center', gap: '0.3rem',
-                    background: 'var(--peru-gold)', color: 'var(--peru-dark)',
-                    fontWeight: 800, fontSize: '0.72rem', padding: '0.45rem 1rem',
-                    borderRadius: '50px', border: '2px solid var(--peru-dark)',
-                    boxShadow: '2px 2px 0 var(--peru-dark)', textDecoration: 'none',
-                  }}
-                >
-                  EXPLORAR →
-                </Link>
+                <div>
+                  <Link
+                    href="#biblioteca"
+                    id="lib-festividades-btn"
+                    className="btn-dark"
+                    style={{ fontSize: '0.72rem', padding: '0.45rem 1rem', background: '#111' }}
+                  >
+                    EXPLORAR →
+                  </Link>
+                </div>
               </div>
             </article>
 
             {/* Sabías que */}
-            <article className="card-neo" style={{ background: '#3D1A6E' }}>
-              <div style={{ height: '160px', overflow: 'hidden', position: 'relative' }}>
-                <Image
-                  src="/sabias-que.png"
-                  alt="Oso peruano con sombrero y libro rodeado de íconos peruanos"
-                  fill
-                  style={{ objectFit: 'cover' }}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(61,26,110,0.75) 0%, transparent 55%)' }} />
-              </div>
-              <div style={{ padding: '1rem 1.1rem 1.2rem' }}>
-                <h3 style={{ fontWeight: 900, color: 'white', fontSize: '1rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
+            <article
+              className="event-img-card"
+              style={{ backgroundImage: "url('/card_sabiasque.webp')", aspectRatio: '1431 / 916' }}
+            >
+              <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
+                <h3 style={{ fontWeight: 900, color: 'white', fontSize: '1.2rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
                   ¿SABÍAS QUE?
                 </h3>
-                <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.45, marginBottom: '1rem' }}>
+                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: '1.2rem', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
                   Datos, curiosidades y supersticiones bien peruanas, pe.
                 </p>
-                <Link
-                  href="#biblioteca"
-                  id="lib-sabias-btn"
-                  style={{
-                    display: 'inline-flex', alignItems: 'center', gap: '0.3rem',
-                    background: 'var(--peru-gold)', color: 'var(--peru-dark)',
-                    fontWeight: 800, fontSize: '0.72rem', padding: '0.45rem 1rem',
-                    borderRadius: '50px', border: '2px solid var(--peru-dark)',
-                    boxShadow: '2px 2px 0 var(--peru-dark)', textDecoration: 'none',
-                  }}
-                >
-                  EXPLORAR →
-                </Link>
+                <div>
+                  <Link
+                    href="#biblioteca"
+                    id="lib-sabiasque-btn"
+                    className="btn-dark"
+                    style={{ fontSize: '0.72rem', padding: '0.45rem 1rem', background: '#111' }}
+                  >
+                    EXPLORAR →
+                  </Link>
+                </div>
               </div>
             </article>
           </div>
