@@ -251,8 +251,8 @@ export default function Home() {
               position: 'relative',
               width: '100vw',
               marginLeft: 'calc(-50vw + 50%)',
-              marginTop: '-60px',
-              height: '600px',
+              marginTop: '-80px',
+              height: '420px',
               pointerEvents: 'none',
               flexShrink: 0,
               zIndex: 1,
@@ -286,142 +286,88 @@ export default function Home() {
         aria-label="Countdown y quiz patrio"
       >
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
-              gap: '1.2rem',
-            }}
-          >
+          <div className="event-cards-row">
             {/* --- COUNTDOWN CARD --- */}
             <div
-              className="card-neo"
               id="countdown-section"
-              style={{ background: 'var(--peru-red)', padding: '1.2rem 1.4rem' }}
+              className="event-img-card countdown-dark"
+              style={{ backgroundImage: "url('/card_temporizador.webp')" }}
             >
-              {/* header strip */}
+              {/* Red banner — same visual style as btn-primary */}
               <div
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  background: 'rgba(0,0,0,0.2)',
-                  borderRadius: '50px',
-                  padding: '0.25rem 0.8rem',
-                  marginBottom: '1rem',
+                  position: 'absolute',
+                  top: '20%',
+                  left: '50%',
+                  transform: 'translateX(-50%) translateY(-50%)',
                   width: 'fit-content',
+                  whiteSpace: 'nowrap',
+                  backgroundColor: 'var(--peru-red)',
+                  color: 'white',
+                  fontWeight: 800,
+                  fontSize: '0.82rem',
+                  letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                  padding: '0.55rem 1.4rem',
+                  borderRadius: '8px',
+                  border: '2.5px solid var(--peru-dark)',
+                  boxShadow: '4px 4px 0px var(--peru-dark)',
+                  textAlign: 'center',
                 }}
               >
-                <span style={{ fontSize: '0.7rem' }}>🔥</span>
-                <span style={{ color: 'white', fontWeight: 800, fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-                  FALTAN PARA FIESTAS PATRIAS
-                </span>
-                <span style={{ fontSize: '0.7rem' }}>🔥</span>
+                FALTAN PARA FIESTAS PATRIAS
               </div>
 
-              <CountdownTimer />
+              {/* Timer numbers */}
+              <div style={{ position: 'absolute', top: '50%', left: 0, width: '100%', display: 'flex', justifyContent: 'center', transform: 'translateY(-50%)' }}>
+                <CountdownTimer />
+              </div>
 
-              {/* Medal + message */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', marginTop: '0.9rem' }}>
-                <span style={{ fontSize: '1.4rem', flexShrink: 0 }}>🏅</span>
-                <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.75rem', fontWeight: 600, lineHeight: 1.4, margin: 0 }}>
+              {/* Bottom message */}
+              <div style={{ position: 'absolute', bottom: '14%', left: 0, width: '100%', textAlign: 'center', padding: '0 8%' }}>
+                <p style={{ color: 'var(--peru-dark)', fontSize: '0.75rem', fontWeight: 700, lineHeight: 1.4, margin: 0 }}>
                   ¡La patria se siente, se vive y se celebra!<br />
                   Prepárate que se viene lo bueno
-                  <span style={{ marginLeft: '4px' }}>🔥</span>
                 </p>
               </div>
             </div>
 
             {/* --- QUIZ CARD --- */}
             <div
-              className="card-neo"
               id="quiz-section"
-              style={{ background: 'var(--peru-gold)', padding: '1.2rem 1.4rem', position: 'relative', overflow: 'hidden' }}
+              className="event-img-card event-img-card--quiz"
+              style={{ backgroundImage: "url('/card_quiz_patrio.webp')" }}
             >
-              {/* Llama image on the right */}
-              <div
-                style={{
-                  position: 'absolute',
-                  right: '-10px',
-                  bottom: '-8px',
-                  width: '140px',
-                  height: '140px',
-                }}
-              >
-                <Image
-                  src="/llama-quiz.png"
-                  alt="Llama peruana con lentes"
-                  width={140}
-                  height={140}
-                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                />
+              <div style={{ position: 'absolute', top: '10%', left: '5%', width: '56%', height: '85%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4%' }}>
+                <div style={{ color: 'var(--peru-dark)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                  QUIZ PATRIO
+                </div>
+                <h2 style={{ fontFamily: "'Bangers', cursive", fontSize: '2rem', lineHeight: 1.05, color: 'var(--peru-dark)', letterSpacing: '0.02em', margin: 0 }}>
+                  ¿QUÉ TAN<br />PERUANO ERES?
+                </h2>
+                <p style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--peru-dark)', lineHeight: 1.3, margin: 0 }}>
+                  Descúbrelo y presúmelo al toque 😎
+                </p>
+                <div>
+                  <Link href="#quiz" className="btn-dark" id="quiz-cta-btn" style={{ fontSize: '0.78rem', padding: '0.55rem 1.1rem', display: 'inline-block' }}>
+                    JUGAR AHORA →
+                  </Link>
+                </div>
               </div>
-
-              <div
-                style={{
-                  background: 'var(--peru-dark)',
-                  color: 'white',
-                  fontSize: '0.62rem',
-                  fontWeight: 800,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  padding: '0.2rem 0.7rem',
-                  borderRadius: '50px',
-                  width: 'fit-content',
-                  marginBottom: '0.6rem',
-                }}
-              >
-                QUIZ PATRIO
-              </div>
-
-              <h2
-                style={{
-                  fontFamily: "'Bangers', cursive",
-                  fontSize: '2rem',
-                  lineHeight: 1,
-                  color: 'var(--peru-dark)',
-                  marginBottom: '0.4rem',
-                  letterSpacing: '0.02em',
-                }}
-              >
-                ¿QUÉ TAN<br />PERUANO ERES?
-              </h2>
-
-              <p style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--peru-dark)', marginBottom: '1rem' }}>
-                Descúbrelo y presúmelo al toque 👀
-              </p>
-
-              <Link href="#quiz" className="btn-dark" id="quiz-cta-btn" style={{ fontSize: '0.78rem', padding: '0.55rem 1.1rem' }}>
-                JUGAR AHORA →
-              </Link>
             </div>
 
-            {/* --- EDICIÓN FIESTAS PATRIAS --- */}
-            <div
-              className="card-neo"
-              style={{ background: 'var(--peru-cream)', padding: '1.4rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}
-            >
-              {/* Mini Peru flag */}
-              <div style={{ display: 'flex', gap: '3px', marginBottom: '0.8rem' }} aria-hidden="true">
-                <div style={{ width: '12px', height: '40px', background: 'var(--peru-red)', border: '2px solid var(--peru-dark)', borderRadius: '3px' }} />
-                <div style={{ width: '12px', height: '40px', background: 'white', border: '2px solid #ccc', borderTop: '2px solid var(--peru-dark)', borderBottom: '2px solid var(--peru-dark)' }} />
-                <div style={{ width: '12px', height: '40px', background: 'var(--peru-red)', border: '2px solid var(--peru-dark)', borderRadius: '3px' }} />
+            {/* --- STICKER FIESTAS PATRIAS --- */}
+            <div className="sticker-wrapper">
+              <div style={{ position: 'relative', width: 'min(220px, 80vw)', aspectRatio: '1 / 1' }}>
+                <Image
+                  src="/sticker_fiestas_patrias.webp"
+                  alt="Sticker Edición Fiestas Patrias"
+                  fill
+                  sizes="(max-width: 1023px) 220px, 33vw"
+                  style={{ objectFit: 'contain' }}
+                  priority
+                />
               </div>
-
-              <p
-                style={{
-                  fontFamily: "'Bangers', cursive",
-                  fontSize: '1.7rem',
-                  lineHeight: 1.05,
-                  color: 'var(--peru-dark)',
-                  letterSpacing: '0.03em',
-                }}
-              >
-                EDICIÓN<br />
-                <span style={{ color: 'var(--peru-red)' }}>FIESTAS</span><br />
-                PATRIAS
-              </p>
-              <span style={{ fontSize: '1.5rem', marginTop: '0.4rem' }}>🏅</span>
             </div>
           </div>
         </div>
@@ -454,7 +400,7 @@ export default function Home() {
           </div>
 
           {/* Library cards */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.2rem', marginBottom: '1.2rem' }}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
             {/* Mitología */}
             <article className="card-neo" style={{ background: '#1A1200' }}>
               <div style={{ height: '160px', overflow: 'hidden', position: 'relative' }}>
@@ -589,12 +535,7 @@ export default function Home() {
       <section className="features-bar" aria-label="Características de Perucho">
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem' }}>
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(4, 1fr)',
-              gap: '1rem',
-              alignItems: 'start',
-            }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start"
           >
             <div className="feature-item">
               <span style={{ fontSize: '1.3rem', marginTop: '1px' }}>😊</span>
