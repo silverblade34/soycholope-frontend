@@ -397,17 +397,17 @@ export default function Home() {
           </div>
 
           {/* Library cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
             {/* Mitología */}
             <article
               className="event-img-card"
               style={{ backgroundImage: "url('/card_mitologia.webp')", aspectRatio: '1431 / 916' }}
             >
               <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
-                <h3 style={{ fontWeight: 900, color: 'white', fontSize: '1.2rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
+                <h3 style={{ fontWeight: 900, color: 'white', fontSize: 'clamp(0.9rem, 2.5vw, 1.2rem)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
                   MITOLOGÍA
                 </h3>
-                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: '1.2rem', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+                <p style={{ fontSize: 'clamp(0.65rem, 1.8vw, 0.8rem)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: 'clamp(0.5rem, 2vw, 1.2rem)', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
                   Historias de nuestros apus, héroes y leyendas que nos hacen únicos.
                 </p>
                 <div>
@@ -415,7 +415,7 @@ export default function Home() {
                     href="#biblioteca"
                     id="lib-mitologia-btn"
                     className="btn-dark"
-                    style={{ fontSize: '0.72rem', padding: '0.45rem 1rem', background: '#111' }}
+                    style={{ fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', padding: '0.45rem 1rem', background: '#111' }}
                   >
                     EXPLORAR →
                   </Link>
@@ -429,10 +429,10 @@ export default function Home() {
               style={{ backgroundImage: "url('/card_festividades.webp')", aspectRatio: '1431 / 916' }}
             >
               <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
-                <h3 style={{ fontWeight: 900, color: 'white', fontSize: '1.2rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
+                <h3 style={{ fontWeight: 900, color: 'white', fontSize: 'clamp(0.9rem, 2.5vw, 1.2rem)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
                   FESTIVIDADES
                 </h3>
-                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: '1.2rem', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+                <p style={{ fontSize: 'clamp(0.65rem, 1.8vw, 0.8rem)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: 'clamp(0.5rem, 2vw, 1.2rem)', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
                   Calendario de fiestas y tradiciones de todas nuestras regiones.
                 </p>
                 <div>
@@ -440,7 +440,7 @@ export default function Home() {
                     href="#biblioteca"
                     id="lib-festividades-btn"
                     className="btn-dark"
-                    style={{ fontSize: '0.72rem', padding: '0.45rem 1rem', background: '#111' }}
+                    style={{ fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', padding: '0.45rem 1rem', background: '#111' }}
                   >
                     EXPLORAR →
                   </Link>
@@ -454,10 +454,10 @@ export default function Home() {
               style={{ backgroundImage: "url('/card_sabiasque.webp')", aspectRatio: '1431 / 916' }}
             >
               <div style={{ position: 'absolute', top: '0', left: '0', width: '55%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 6%' }}>
-                <h3 style={{ fontWeight: 900, color: 'white', fontSize: '1.2rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
+                <h3 style={{ fontWeight: 900, color: 'white', fontSize: 'clamp(0.9rem, 2.5vw, 1.2rem)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem', textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
                   ¿SABÍAS QUE?
                 </h3>
-                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: '1.2rem', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+                <p style={{ fontSize: 'clamp(0.65rem, 1.8vw, 0.8rem)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.45, marginBottom: 'clamp(0.5rem, 2vw, 1.2rem)', fontWeight: 600, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
                   Datos, curiosidades y supersticiones bien peruanas, pe.
                 </p>
                 <div>
@@ -465,7 +465,7 @@ export default function Home() {
                     href="#biblioteca"
                     id="lib-sabiasque-btn"
                     className="btn-dark"
-                    style={{ fontSize: '0.72rem', padding: '0.45rem 1rem', background: '#111' }}
+                    style={{ fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', padding: '0.45rem 1rem', background: '#111' }}
                   >
                     EXPLORAR →
                   </Link>
@@ -503,28 +503,43 @@ export default function Home() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start"
           >
             <div className="feature-item">
-              <span style={{ fontSize: '1.3rem', marginTop: '1px' }}>😊</span>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--peru-gold)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                <circle cx="12" cy="12" r="10" />
+                <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                <line x1="9" y1="9" x2="9.01" y2="9" />
+                <line x1="15" y1="9" x2="15.01" y2="9" />
+              </svg>
               <div>
                 <p className="feature-label">100% PERUANO</p>
                 <p className="feature-sub">Contenido hecho con orgullo y barrio.</p>
               </div>
             </div>
             <div className="feature-item">
-              <span style={{ fontSize: '1.3rem', marginTop: '1px' }}>⚡</span>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--peru-gold)" stroke="var(--peru-gold)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
               <div>
                 <p className="feature-label">RÁPIDO Y FÁCIL</p>
                 <p className="feature-sub">En segundos tendrás tu historia.</p>
               </div>
             </div>
             <div className="feature-item">
-              <span style={{ fontSize: '1.3rem', marginTop: '1px' }}>🔗</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--peru-gold)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginTop: '2px', flexShrink: 0 }}>
+                <circle cx="18" cy="5" r="3" fill="var(--peru-gold)" />
+                <circle cx="6" cy="12" r="3" fill="var(--peru-gold)" />
+                <circle cx="18" cy="19" r="3" fill="var(--peru-gold)" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
               <div>
                 <p className="feature-label">COMPARTE AL TOQUE</p>
                 <p className="feature-sub">Descarga tu card y presume en redes.</p>
               </div>
             </div>
             <div className="feature-item">
-              <span style={{ fontSize: '1.3rem', marginTop: '1px' }}>❤️</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--peru-red)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginTop: '2px', flexShrink: 0 }}>
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.7 0l-1.1 1-1.1-1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.8 1.1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+              </svg>
               <div>
                 <p className="feature-label">HECHO CON HUMOR</p>
                 <p className="feature-sub">Porque la vida es mejor con una buena causa.</p>
@@ -550,6 +565,9 @@ export default function Home() {
           >
             {/* Social + brand */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+              <p style={{ fontSize: '0.9rem', color: 'white', fontWeight: 700, letterSpacing: '0.02em', margin: 0, fontFamily: "'Bangers', cursive", textTransform: 'uppercase' }}>
+                SÍGUENOS EN:
+              </p>
               <div style={{ display: 'flex', gap: '0.75rem' }}>
                 {[
                   { id: 'tiktok', label: 'TikTok', path: 'M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.8a8.18 8.18 0 004.78 1.52V6.88a4.85 4.85 0 01-1.01-.19z' },
@@ -581,7 +599,7 @@ export default function Home() {
             </div>
 
             {/* Footer CTA */}
-            <div style={{ textAlign: 'center' }}>
+            <div style={{ textAlign: 'center', position: 'relative' }}>
               <p
                 style={{
                   fontFamily: "'Bangers', cursive",
@@ -593,46 +611,49 @@ export default function Home() {
               >
                 ¿LISTO PARA CONOCER TU HISTORIA?
               </p>
-              <Link
-                href="#inicio"
-                id="footer-cta-btn"
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-                  background: 'var(--peru-cream)', color: 'var(--peru-dark)',
-                  fontWeight: 800, fontSize: '0.9rem', padding: '0.75rem 1.8rem',
-                  borderRadius: '50px', border: '2.5px solid white',
-                  boxShadow: '4px 4px 0 rgba(255,255,255,0.3)',
-                  textDecoration: 'none',
-                }}
-              >
-                DESCUBRE QUIÉN ERES →
-              </Link>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', position: 'relative' }}>
+                {/* Sparks SVG */}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ position: 'absolute', left: '-30px', top: '50%', transform: 'translateY(-50%)' }}>
+                  <line x1="5" y1="12" x2="1" y2="12" />
+                  <line x1="8" y1="5" x2="4" y2="2" />
+                  <line x1="8" y1="19" x2="4" y2="22" />
+                </svg>
+                <Link
+                  href="#inicio"
+                  id="footer-cta-btn"
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+                    background: 'var(--peru-cream)', color: 'var(--peru-dark)',
+                    fontWeight: 800, fontSize: '0.9rem', padding: '0.75rem 1.8rem',
+                    borderRadius: '50px', border: '2.5px solid white',
+                    boxShadow: '4px 4px 0 rgba(255,255,255,0.3)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  DESCUBRE QUIÉN ERES →
+                </Link>
+              </div>
             </div>
 
-            {/* Dog mascot */}
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.3rem' }}>
-              <div style={{ width: '110px', height: '110px', position: 'relative' }}>
+            {/* Dog mascot & text */}
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '0.5rem' }}>
+              <div style={{ width: '160px', height: '160px', position: 'relative' }}>
                 <Image
-                  src="/dog-mascot.png"
+                  src="/personaje-firulais.webp"
                   alt="Mascota perro peruano - Arriba Siempre"
-                  width={110}
-                  height={110}
-                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  fill
+                  style={{ objectFit: 'contain', objectPosition: 'bottom' }}
                 />
               </div>
-              <p
-                style={{
-                  fontFamily: "'Bangers', cursive",
-                  fontSize: '1.1rem',
-                  color: 'white',
-                  textAlign: 'center',
-                  lineHeight: 1.1,
-                  letterSpacing: '0.03em',
-                }}
-              >
-                Somos Perú{' '}
-                <span style={{ color: 'var(--peru-gold)' }}>PE!</span>
-              </p>
+              <div style={{ width: '120px', position: 'relative', marginBottom: '10px' }}>
+                <Image
+                  src="/somos-peru-pe.webp"
+                  alt="Somos Perú PE!"
+                  width={120}
+                  height={80}
+                  style={{ width: '100%', height: 'auto', objectFit: 'contain' }}
+                />
+              </div>
             </div>
           </div>
 
@@ -650,7 +671,7 @@ export default function Home() {
             }}
           >
             <p style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)' }}>
-              © 2026 Perucho — Tu Historia, A Tu Manera. Hecho con orgullo en Perú 🇵🇪
+              © 2026 SoyCholoPE — Tu Historia, A Tu Manera. Hecho con orgullo en Perú 🇵🇪
             </p>
             <div style={{ display: 'flex', gap: '1.2rem' }}>
               <Link href="#" style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>Privacidad</Link>

@@ -347,8 +347,15 @@ body {
    FEATURES BAR
    ========================================== */
 .features-bar {
-  background-color: var(--peru-dark);
-  padding: 1.1rem 0;
+  background-image: url('/banner_fondo_beneficios.webp');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  padding: 3rem 0 4.5rem; /* extra bottom padding for the jagged edge */
+  position: relative;
+  z-index: 10;
+  margin-bottom: -3rem; /* pulls the red footer up underneath the jagged edge */
 }
 
 .feature-item {
@@ -367,17 +374,21 @@ body {
 
 .feature-sub {
   font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.7);
   line-height: 1.3;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
 /* ==========================================
    FOOTER
    ========================================== */
 .site-footer {
-  background-color: var(--peru-dark);
-  padding: 1.5rem 0 1rem;
+  background-color: var(--peru-red);
+  background-image: url('/fondo.png');
+  background-blend-mode: multiply;
+  padding: 4rem 0 1rem; /* top padding compensates for the negative margin of features-bar */
+  position: relative;
+  z-index: 1;
 }
 
 /* ==========================================
