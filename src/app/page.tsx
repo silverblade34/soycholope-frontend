@@ -116,7 +116,7 @@ export default function Home() {
               </p>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-                <Link href="#formulario" className="btn-primary animate-pulse-red" id="hero-cta-btn">
+                <Link href="/dime-quien-eres" className="btn-primary animate-pulse-red" id="hero-cta-btn">
                   DESCUBRE QUIÉN ERES
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                     <path d="M5 12h14M12 5l7 7-7 7" />
@@ -235,7 +235,7 @@ export default function Home() {
             </div>
 
             <div style={{ marginBottom: '1.5rem' }}>
-              <Link href="#formulario" className="btn-primary animate-pulse-red" id="hero-cta-btn-mobile">
+              <Link href="/dime-quien-eres" className="btn-primary animate-pulse-red" id="hero-cta-btn-mobile">
                 DESCUBRE QUIÉN ERES
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" aria-hidden="true" style={{ transform: 'rotate(-45deg)' }}>
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
@@ -268,6 +268,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+
 
 
       {/* ===================================================
@@ -547,7 +549,7 @@ export default function Home() {
       {/* ===================================================
           FEATURES BAR
           =================================================== */}
-      <section className="features-bar" aria-label="Características de Perucho">
+      <section className="features-bar" aria-label="Características de SoyCholoPE">
         <Image
           src="/banner_fondo_beneficios.webp"
           alt="Fondo banner beneficios"
@@ -643,7 +645,7 @@ export default function Home() {
                     key={id}
                     href="#"
                     id={`footer-${id}`}
-                    aria-label={`${label} de Perucho`}
+                    aria-label={`${label} de SoyCholoPE`}
                     style={{
                       width: '36px', height: '36px', borderRadius: '50%',
                       border: '1px solid rgba(255,255,255,0.25)',
@@ -683,7 +685,7 @@ export default function Home() {
                   <line x1="8" y1="19" x2="4" y2="22" />
                 </svg>
                 <Link
-                  href="#inicio"
+                  href="/dime-quien-eres"
                   id="footer-cta-btn"
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: '0.5rem',

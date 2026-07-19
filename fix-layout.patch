@@ -1,0 +1,29 @@
+--- src/app/dime-quien-eres/page.tsx
++++ src/app/dime-quien-eres/page.tsx
+@@ -369,14 +369,16 @@
+                 </p>
+             </div>
+-
+-            {/* Tarjeta Informativa Desktop */}
+-            <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+-              <Image
+-                src="/tarjeta-informativa-dimequieneres-desktop.webp"
+-                alt="En 2 pasos descubre tu Perú ancestral"
+-                width={400}
+-                height={200}
+-                style={{ width: "100%", maxWidth: "380px", height: "auto", objectFit: "contain" }}
+-              />
+-            </div>
+           </div>
+         </div>
++
++        {/* Tarjeta Informativa Desktop (Outside the flex row so Llama aligns with form) */}
++        <div className="hidden md:flex" style={{ width: "100%", justifyContent: "flex-end", paddingRight: "2rem", marginTop: "-1rem", zIndex: 10, position: "relative" }}>
++          <Image
++            src="/tarjeta-informativa-dimequieneres-desktop.webp"
++            alt="En 2 pasos descubre tu Perú ancestral"
++            width={400}
++            height={200}
++            style={{ width: "100%", maxWidth: "380px", height: "auto", objectFit: "contain" }}
++          />
++        </div>
