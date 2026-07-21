@@ -37,42 +37,19 @@ export default function DimeQuienEresPage() {
         aria-label="Formulario: Dime quién eres"
         style={{
           position: "relative",
-          height: "calc(100dvh - 56px)",
+          minHeight: "calc(100dvh - 56px)",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
+          justifyContent: "flex-start",
           padding: "1.5rem 1.5rem 1rem",
           overflow: "hidden",
         }}
       >
-        {/* ── Llama absoluta — esquina inferior izquierda ── */}
-        {/* ── Llama absoluta — MOBILE ONLY ── */}
-        <div
-          className="md:hidden"
-          style={{
-            position: "absolute",
-            bottom: 0,
-            left: "-1rem", /* Slight bleed on mobile */
-            width: "clamp(145px, 38vw, 380px)",
-            zIndex: 2,
-            pointerEvents: "none",
-          }}
-        >
-          <Image
-            src="/personaje-llama-dialogo.webp"
-            alt="Llama personaje con burbuja: Tranqui causa, no somos tu ex que usará tus datos para stalkearte después"
-            width={380}
-            height={520}
-            style={{ width: "100%", height: "auto", objectFit: "contain", objectPosition: "bottom left" }}
-            priority
-          />
-        </div>
-
         {/* ── Contenido centrado (Header + Columnas Desktop) ── */}
         <div
           style={{
             maxWidth: "1200px",
-            margin: "0 auto",
+            margin: "auto",
             width: "100%",
             position: "relative",
             zIndex: 5,
@@ -147,10 +124,13 @@ export default function DimeQuienEresPage() {
           </div>
 
           {/* ─── DESKTOP: Layout (Llama + Form + Tarjeta) ─── */}
-          <div className="hidden md:flex" style={{ width: "100%", alignItems: "center", justifyContent: "center", position: "relative", marginTop: "1.5rem" }}>
+          <div className="hidden lg:flex" style={{ width: "100%", alignItems: "center", justifyContent: "center", position: "relative", marginTop: "1.5rem" }}>
 
             {/* Izquierda: Llama */}
-            <div style={{ position: "absolute", left: "-1.5rem", bottom: "-2.5rem", width: "460px", zIndex: 6, pointerEvents: "none" }}>
+            <div 
+              className="absolute z-[6] pointer-events-none" 
+              style={{ left: "clamp(-6rem, -8vw, -1rem)", bottom: "-2.5rem", width: "clamp(260px, 32vw, 420px)" }}
+            >
               <Image
                 src="/personaje-llama-dialogo.webp"
                 alt="Llama personaje con burbuja"
@@ -370,7 +350,10 @@ export default function DimeQuienEresPage() {
           </div>
 
           {/* Derecha: Tarjeta Informativa Desktop */}
-          <div style={{ position: "absolute", right: "-1rem", top: "7.5rem", width: "380px", zIndex: 4, pointerEvents: "none" }}>
+          <div 
+            className="absolute z-[4] pointer-events-none" 
+            style={{ right: "clamp(-3rem, -5vw, -0.5rem)", top: "3rem", width: "clamp(220px, 24vw, 290px)" }}
+          >
             <Image
               src="/tarjeta-informativa-dimequieneres-desktop.webp"
               alt="En 2 pasos descubre tu Perú ancestral"
@@ -381,8 +364,36 @@ export default function DimeQuienEresPage() {
           </div>
         </div>
         {/* ─── MOBILE: formulario + tarjeta landscape ─── */}
-        <div className="flex md:hidden flex-col" style={{ width: "68%", marginLeft: "auto", gap: "1rem", marginTop: "0.5rem", position: "relative", zIndex: 10 }}>
+        <div className="flex lg:hidden flex-col" style={{ position: "relative", width: "100%", marginTop: "0.5rem" }}>
+          
+          {/* Llama absoluta — MOBILE ONLY (Fondo a la izq) */}
           <div
+            style={{
+              position: "absolute",
+              top: "10%",
+              /* 
+                -1rem contrarresta el padding del contenedor para tocar el borde de la pantalla.
+                Restamos un porcentaje extra (ej: -15%) para ocultar una parte de la izquierda.
+                ¡Modifica el -15% o el width si quieres que se oculte más o menos!
+              */
+              left: "calc(-1rem - 15%)", 
+              width: "70%", // Llama más grande para que el diálogo llene la pantalla
+              zIndex: 1,
+              pointerEvents: "none",
+            }}
+          >
+            <Image
+              src="/personaje-llama-dialogo.webp"
+              alt="Llama personaje"
+              width={380}
+              height={520}
+              style={{ width: "100%", height: "auto", objectFit: "contain", objectPosition: "center" }}
+              priority
+            />
+          </div>
+
+          <div style={{ width: "68%", marginLeft: "auto", display: "flex", flexDirection: "column", gap: "1rem", position: "relative", zIndex: 10 }}>
+            <div
             style={{
               background: "#ecdec7",
               borderRadius: "14px",
@@ -480,7 +491,8 @@ export default function DimeQuienEresPage() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
       {/* ═══════════════════════════════════════════════
           FEATURES BAR — 4 columnas, debajo del fold
@@ -493,64 +505,76 @@ export default function DimeQuienEresPage() {
     }}
   >
     <div
-      className="grid grid-cols-4 gap-2 sm:gap-6"
+      className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-2"
       style={{
-        maxWidth: "1100px",
+        maxWidth: "1150px",
         margin: "0 auto",
       }}
     >
       {/* 100% SEGURO */}
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "center", gap: "0.4rem", padding: "0 0.2rem" }}>
+      <div style={{ display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "flex-start", gap: "0.8rem", padding: "0 0.5rem" }}>
         <div style={{ flexShrink: 0 }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--peru-dark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="sm:w-7 sm:h-7">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          {/* Custom Shield + Padlock SVG */}
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6-8 10-8 10z" fill="#f7d486" stroke="var(--peru-dark)" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M12 20.5s-7-3.5-7-8.5V6l7-2.5 7 2.5v6c0 5-7 8.5-7 8.5z" stroke="var(--peru-dark)" strokeWidth="1" strokeOpacity="0.4" />
+            <rect x="9" y="11" width="6" height="5" rx="1" fill="var(--peru-dark)" />
+            <path d="M10 11V9a2 2 0 1 1 4 0v2" stroke="var(--peru-dark)" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </div>
-        <div>
-          <p style={{ fontWeight: 800, fontSize: "0.55rem", letterSpacing: "0.02em", color: "var(--peru-dark)", margin: 0, lineHeight: 1.2 }} className="sm:text-xs">100% SEGURO</p>
-          <p style={{ fontSize: "0.48rem", color: "#666", lineHeight: 1.3, marginTop: "0.2rem" }} className="sm:text-[0.65rem]">Tus datos están más seguros que tu secreto para el ceviche.</p>
+        <div style={{ textAlign: "left" }}>
+          <p style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 700, fontSize: "0.95rem", letterSpacing: "0.02em", color: "var(--peru-dark)", margin: 0, lineHeight: 1.2 }}>100% SEGURO</p>
+          <p style={{ fontSize: "0.65rem", color: "rgba(26,10,0,0.75)", lineHeight: 1.3, marginTop: "0.1rem", fontWeight: 500 }}>Tus datos están más seguros que tu secreto para el ceviche.</p>
         </div>
       </div>
 
       {/* SIN REGISTRO */}
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "center", gap: "0.4rem", padding: "0 0.2rem", borderLeft: "1px dashed rgba(26,10,0,0.15)" }}>
+      <div style={{ display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "flex-start", gap: "0.8rem", padding: "0 0.5rem", borderLeft: "1px dashed rgba(26,10,0,0.15)" }}>
         <div style={{ flexShrink: 0 }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--peru-gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="sm:w-7 sm:h-7">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="var(--peru-gold)" />
+          {/* Custom Lightning SVG */}
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#ffcc00" stroke="var(--peru-dark)" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M13.5 4.5L5.5 13h8l-0.5 5 7.5-8h-7.5l0.5-5.5z" stroke="var(--peru-dark)" strokeWidth="1" strokeOpacity="0.3" />
           </svg>
         </div>
-        <div>
-          <p style={{ fontWeight: 800, fontSize: "0.55rem", letterSpacing: "0.02em", color: "var(--peru-dark)", margin: 0, lineHeight: 1.2 }} className="sm:text-xs">SIN REGISTRO</p>
-          <p style={{ fontSize: "0.48rem", color: "#666", lineHeight: 1.3, marginTop: "0.2rem" }} className="sm:text-[0.65rem]">No te pedimos correo, ni clave, ni tu alma.</p>
+        <div style={{ textAlign: "left" }}>
+          <p style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 700, fontSize: "0.95rem", letterSpacing: "0.02em", color: "var(--peru-dark)", margin: 0, lineHeight: 1.2 }}>SIN REGISTRO</p>
+          <p style={{ fontSize: "0.65rem", color: "rgba(26,10,0,0.75)", lineHeight: 1.3, marginTop: "0.1rem", fontWeight: 500 }}>No te pedimos correo, ni clave, ni tu alma.</p>
         </div>
       </div>
 
       {/* HECHO CON HUMOR */}
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "center", gap: "0.4rem", padding: "0 0.2rem", borderLeft: "1px dashed rgba(26,10,0,0.15)" }}>
+      <div style={{ display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "flex-start", gap: "0.8rem", padding: "0 0.5rem", borderLeft: "1px dashed rgba(26,10,0,0.15)" }}>
         <div style={{ flexShrink: 0 }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--peru-dark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="sm:w-7 sm:h-7">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-            <line x1="9" y1="9" x2="9.01" y2="9" strokeWidth="3" />
-            <line x1="15" y1="9" x2="15.01" y2="9" strokeWidth="3" />
+          {/* Custom Smiley SVG */}
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" fill="#fca311" stroke="var(--peru-dark)" strokeWidth="1.8" />
+            {/* Sunglasses */}
+            <path d="M6 10h12v1.5a3 3 0 0 1-5.5 1.5h-1a3 3 0 0 1-5.5-1.5V10z" fill="var(--peru-dark)" />
+            <path d="M7 10v-1a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1" stroke="var(--peru-dark)" strokeWidth="1.2" />
+            {/* Smile */}
+            <path d="M8 15.5c1.5 2 4.5 2 6 0" stroke="var(--peru-dark)" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M9 16.5c1 1.5 3 1.5 4 0" stroke="#d90429" strokeWidth="1.2" strokeLinecap="round" />
           </svg>
         </div>
-        <div>
-          <p style={{ fontWeight: 800, fontSize: "0.55rem", letterSpacing: "0.02em", color: "var(--peru-dark)", margin: 0, lineHeight: 1.2 }} className="sm:text-xs">HECHO CON HUMOR</p>
-          <p style={{ fontSize: "0.48rem", color: "#666", lineHeight: 1.3, marginTop: "0.2rem" }} className="sm:text-[0.65rem]">Porque la vida es mejor cuando te ríes, causa.</p>
+        <div style={{ textAlign: "left" }}>
+          <p style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 700, fontSize: "0.95rem", letterSpacing: "0.02em", color: "var(--peru-dark)", margin: 0, lineHeight: 1.2 }}>HECHO CON HUMOR</p>
+          <p style={{ fontSize: "0.65rem", color: "rgba(26,10,0,0.75)", lineHeight: 1.3, marginTop: "0.1rem", fontWeight: 500 }}>Porque la vida es mejor cuando te ríes, causa.</p>
         </div>
       </div>
 
       {/* ORGULLOSO DE SER PERUANO */}
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "center", gap: "0.4rem", padding: "0 0.2rem", borderLeft: "1px dashed rgba(26,10,0,0.15)" }}>
+      <div style={{ display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "flex-start", gap: "0.8rem", padding: "0 0.5rem", borderLeft: "1px dashed rgba(26,10,0,0.15)" }}>
         <div style={{ flexShrink: 0 }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--peru-red)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="sm:w-7 sm:h-7">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="var(--peru-red)" />
+          {/* Custom Heart SVG */}
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="var(--peru-red)" stroke="var(--peru-dark)" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M12 18.5c-4-4-7-6.5-7-9.5 0-2 1.5-3.5 3.5-3.5 1.5 0 2.5 1 3.5 2.5 1-1.5 2-2.5 3.5-2.5 2 0 3.5 1.5 3.5 3.5 0 3-3 5.5-7 9.5z" fill="#ff7b85" />
           </svg>
         </div>
-        <div>
-          <p style={{ fontWeight: 800, fontSize: "0.55rem", letterSpacing: "0.02em", color: "var(--peru-dark)", margin: 0, lineHeight: 1.2 }} className="sm:text-xs">ORGULLOSO DE SER PERUANO</p>
-          <p style={{ fontSize: "0.48rem", color: "#666", lineHeight: 1.3, marginTop: "0.2rem" }} className="sm:text-[0.65rem]">Nacimos para celebrar lo que somos, pe.</p>
+        <div style={{ textAlign: "left" }}>
+          <p style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 700, fontSize: "0.95rem", letterSpacing: "0.02em", color: "var(--peru-dark)", margin: 0, lineHeight: 1.2 }}>ORGULLOSO DE SER PERUANO</p>
+          <p style={{ fontSize: "0.65rem", color: "rgba(26,10,0,0.75)", lineHeight: 1.3, marginTop: "0.1rem", fontWeight: 500 }}>Nacimos para celebrar lo que somos, pe.</p>
         </div>
       </div>
     </div>
